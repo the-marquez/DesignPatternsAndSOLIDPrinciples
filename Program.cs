@@ -1,23 +1,51 @@
 ﻿
 using System;
-using DesignPatternsAndSOLIDPrinciples.Solid.SRP.SchoolSystem;
+using System.Collections.Generic;
+using DesignPatternsAndSOLIDPrinciples.Solid.OCP.Accounts;
 
-Console.WriteLine("---------------------------------");
-Console.WriteLine("School System");
-Console.WriteLine("---------------------------------");
+//OCP
 
-var reporter = new CourseReport();
+List<IApplicant> aplicants = new List<IApplicant>()
+{
+    new MotoRider { FirstName = "Marc", LastName = "Marquez"},
+    new MotoRider { FirstName = "Valentino", LastName = "Rossi"},
+    new Nurse { FirstName = "Olivia", LastName = "Harper"},
+    new Doctor { FirstName = "Gregory", LastName = "House"},
+    new Engineer { FirstName = "Ada", LastName = "Lovelace"},
+    new CloudEngineer { FirstName = "Elmer", LastName = "Marquez"},
+};
 
-reporter.AddEntry( new CourseReportEntry{ Name = "Matematicas I", Students = 120, Rating = 4.5 } );
-reporter.AddEntry( new CourseReportEntry{ Name = "Estudios Sociales", Students = 120, Rating = 3.2 } );
-reporter.AddEntry( new CourseReportEntry{ Name = "Lenguaje y Literatura", Students = 120, Rating = 3.9 } );
+List<Staff> staffs = new List<Staff>();
 
-var saver = new FileSaver();
+foreach (var applicant in aplicants)
+{
+    staffs.Add( applicant.Processor.CreateStaff( applicant ) );
+}
 
-string directory = "Reports";
-string filename = $"WorkReport-{DateTime.Now.ToString("yyyyMMdd")}.json";
+foreach (var staff in staffs)
+{
+    Console.WriteLine($"Staff: {staff.FirstName} {staff.LastName} - Email: {staff.Email}");
+}
 
-saver.SaveToFile( directory, filename, reporter );
+
+// using DesignPatternsAndSOLIDPrinciples.Solid.SRP.SchoolSystem;
+
+// Console.WriteLine("---------------------------------");
+// Console.WriteLine("School System");
+// Console.WriteLine("---------------------------------");
+
+// var reporter = new CourseReport();
+
+// reporter.AddEntry( new CourseReportEntry{ Name = "Matematicas I", Students = 120, Rating = 4.5 } );
+// reporter.AddEntry( new CourseReportEntry{ Name = "Estudios Sociales", Students = 120, Rating = 3.2 } );
+// reporter.AddEntry( new CourseReportEntry{ Name = "Lenguaje y Literatura", Students = 120, Rating = 3.9 } );
+
+// var saver = new FileSaver();
+
+// string directory = "Reports";
+// string filename = $"WorkReport-{DateTime.Now.ToString("yyyyMMdd")}.json";
+
+// saver.SaveToFile( directory, filename, reporter );
 // Directorio creado: Reports
 // Archivo guardado: Reports\WorkReport-20261028.json
 
